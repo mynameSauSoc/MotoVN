@@ -9,8 +9,9 @@ Nền tảng thương mại điện tử bán xe máy kết hợp kiến trúc *
   - `index.html`: Trang chủ Showroom, tìm kiếm autocomplete, bộ lọc đa chiều, chi tiết xe + ước tính trả góp 10%–50%, giỏ hàng khách vãng lai/đã đăng nhập, thanh toán & xem biên lai Email.
   - `admin.html`: Cổng Quản trị Admin (Dashboard, CRUD Hãng/Dòng/Mẫu xe/Ảnh/Kho xe cụ thể/Cửa hàng, Duyệt cọc & đối soát thanh toán, Tạo/Ký/Tất toán hợp đồng trả góp, Cấu hình White-label).
 - `backend/` — RESTful JSON API (Node.js + Express + Sequelize + Nodemailer).
-- `database.sql` & `V2_xemay.sql` — File dump MySQL/MariaDB đầy đủ bảng, dữ liệu mẫu, trigger và stored procedure (tương thích 100% phpMyAdmin).
-- `docs/report/BaoCao_DoAn_Frontend_MotoVN.docx` — Báo cáo đồ án tốt nghiệp chuyên đề nghiệp vụ Frontend.
+- `database.sql` — File dump MySQL/MariaDB đầy đủ bảng, dữ liệu mẫu, trigger và stored procedure (tương thích 100% phpMyAdmin).
+- `docs/report/BaoCao_DATN_MotoVN_HUST.docx` — Báo cáo Đồ án Tốt nghiệp chuẩn quy cách ĐHBKHN (kèm nguồn Markdown `docs/report/report_datn.md` và bộ sơ đồ UML/ảnh giao diện tại `docs/report/images/`).
+- `HANDOFF.md` — Nhật ký triển khai 12 tính năng & checklist chuẩn bị Deploy / kiểm thử sau Deploy.
 - `HUONG_DAN_CAI_DAT.md` — Tài liệu hướng dẫn cài đặt chi tiết cho máy mới từ con số 0.
 - `.cursorrules` & `PROJECT_SKILL.md` — Bộ quy tắc kiến trúc và sinh code đồng bộ cho AI coding tools.
 
@@ -51,6 +52,7 @@ Nền tảng thương mại điện tử bán xe máy kết hợp kiến trúc *
 |---|---|---|
 | **Admin (Hà Nội)** | `admin@gmail.com` | `Admin@12345` |
 | **Admin (TP.HCM)** | `admin.test@gmail.com` | `Admin@12345` |
+| **Nhân viên (Chi nhánh 1)** | `nhanvien@gmail.com` | `NhanVien@12345` |
 | **Khách hàng** | `khach@gmail.com` | `Khach@12345` |
 
 ---
