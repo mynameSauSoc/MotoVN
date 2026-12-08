@@ -307,6 +307,9 @@ async function bootstrapData() {
     ]);
 
     applySettings(settingsRes.data || {});
+    if (settingsRes.meta?.demo_enabled === false) {
+      document.getElementById('demo-auth-box')?.classList.add('hidden');
+    }
     state.brands = brandsRes.data || [];
     state.stores = storesRes.data || [];
     state.allBikes = bikesRes.data || [];

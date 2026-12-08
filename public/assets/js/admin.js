@@ -2285,6 +2285,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     btn.onclick = () => switchSection(btn.dataset.sec);
   });
 
+  apiFetch('/api/cai-dat')
+    .then((r) => {
+      if (r?.meta?.demo_enabled === false) {
+        document.getElementById('admin-demo-box')?.classList.add('hidden');
+      }
+    })
+    .catch(() => {});
+
   const ok = await checkAdminSession();
   if (ok) await switchSection('dashboard');
 });

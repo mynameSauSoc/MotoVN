@@ -31,7 +31,14 @@ router.get('/', async (req, res, next) => {
     for (const row of rows) {
       settings[row.khoa] = row.gia_tri;
     }
-    return res.json({ success: true, data: settings, items: rows });
+    const isProd = process.env.NODE_ENV === 'production';
+    const demoEnabled = !isProd && String(process.env.DISABLE_DEMO_ACCOUNTS || 'false').toLowerCase() !== 'true';
+    return res.json({
+      success: true,
+      data: settings,
+      items: rows,
+      meta: { is_production: isProd, demo_enabled: demoEnabled }
+    });
   } catch (error) {
     next(error);
   }

@@ -191,4 +191,66 @@
   - `POST /api/thanh-toan/gateway/payos-doi-soat` (Admin) -> quét các `thanh_toan` `cho_thanh_toan` có `PAYOS-%` qua PayOS API.
 - **[Kiểm tra]:** Tạo link thanh toán PayOS thật thành công (`pay.payos.vn/web/...`, `bin: 970418`, `accountNumber: V3CAS8981080206`), đồng bộ trạng thái `PENDING` -> `CANCELLED` thật qua PayOS API (`test_payos_live.js` PASS), test webhook & đối soát định kỳ (`test_feature1_payos.js` PASS), UI Chrome headless CDP (`ui_cdp_test_f1.js` PASS, 0 lỗi console), `verifyEndToEnd.js` PASS, `checkDatabaseIntegrity.js` PASS.
 - **[Lỗi tồn đọng]:** Không có.
-- **[Trạng thái dự án]:** **Hoàn thành 12/12 tính năng (10/10 Giai đoạn 1 + 2/2 Giai đoạn 2).** Sẵn sàng sử dụng.
+- **[Trạng thái dự án]:** **Hoàn thành 12/12 tính năng (10/10 Giai đoạn 1 + 2/2 Giai đoạn 2).** Đã đẩy mã nguồn lên GitHub `https://github.com/mynameSauSoc/MotoVN` (nhánh `main`).
+
+### Ca 12b — Tách biệt Email người nhận (`email_nhan`) & Đẩy GitHub (2026-12-08)
+- **[Trạng thái]:** Hoàn thành & Đã kiểm tra (PASS).
+- **[File đã tạo/sửa]:**
+  - `database.sql`, `backend/models/DonHang.js`, `backend/models/DatCoc.js`, `backend/models/ThanhToan.js` (thêm cột `email_nhan VARCHAR(190) NULL` trên MySQL cổng `3307`).
+  - `backend/services/emailService.js` (`normalizeRecipientEmail`, `resolveTransactionEmail` ưu tiên `payment.email_nhan -> order.email_nhan -> deposit.email_nhan -> account.email`).
+  - `backend/services/paymentReconcileService.js`, `backend/controllers/thanhToanController.js`, `backend/controllers/thanhToanTraGopController.js`, `backend/controllers/datCocWriteController.js`, `backend/controllers/donHangController.js`, `backend/controllers/paymentGatewayController.js`, `public/assets/js/app.js` (lưu & cho phép chỉnh sửa `email_nhan` cả lúc checkout lẫn trong modal cổng thanh toán `#modal-gateway`).
+  - `.gitignore` (chặn đẩy `.env`, `node_modules/`, `backend/mailoutput/`, `backend/uploads/`, `public/uploads/` lên GitHub).
+- **[Kiểm tra]:** `test_cross_email.js` PASS, `test_feature1_payos.js` PASS (`payos_code=ok`), `ui_cdp_test_f1.js` PASS, `checkDatabaseIntegrity.js` PASS.
+
+---
+
+## Giai đoạn 3 — Chuẩn bị Deploy Production (Pre-Deploy Checklist)
+
+### 3.1. Gia cố mã nguồn trước khi mở Public
+- [ ] **Express & Proxy (`backend/server.js`):** Thêm `app.set('trust proxy', 1)` để `createRateLimiter` đọc đúng IP thật qua Nginx/Cloudflare; giới hạn `cors({ origin })` theo biến môi trường `CORS_ORIGINS` thay vì mở `*`.
+- [ ] **Bảo vệ Preview Email (`backend/routes/emailRoutes.js`):** Gắn `requireAuth` + kiểm tra quyền sở hữu / `admin` / `nhan_vien` cho `GET /api/email/preview/:filename` (hoặc tắt preview HTML trên Production).
+- [ ] **Ẩn nút tài khoản mẫu (`public/index.html`, `public/admin.html`):** Ẩn nút điền nhanh tài khoản demo khi chạy môi trường Production (`NODE_ENV=production` hoặc cờ cấu hình từ `/api/cai-dat`).
+- [ ] **Đóng gói chạy Production:** Xác nhận `backend/package.json` có script `"start": "node server.js"` và chuẩn bị cấu hình `pm2` / systemd / Dockerfile (chạy **1 instance duy nhất** để cronjob & in-memory rate-limit/idempotency không xung đột).
+
+### 3.2. Cấu hình môi trường & Bảo mật Production (`.env` trên Server)
+- [ ] **Tắt Sandbox thanh toán:** Đặt `PAYMENT_SANDBOX_MODE=false` và `NODE_ENV=production`.
+- [ ] **Xoay mới toàn bộ bí mật (Rotate Secrets):**
+  - Tạo mới `JWT_SECRET` ngẫu nhiên ≥ 64 ký tự.
+  - Tạo user MySQL riêng cho ứng dụng với mật khẩu mạnh (không dùng `root` rỗng).
+  - Xoay mới **Gmail App Password** và **PayOS API Key / Checksum Key** (do các key thử nghiệm đã từng dùng trong phiên dev).
+- [ ] **Cập nhật URL Domain HTTPS thật:**
+  - `APP_BASE_URL=https://<domain>`
+  - `PAYOS_RETURN_URL=https://<domain>/api/thanh-toan/gateway/payos-return`
+  - `PAYOS_CANCEL_URL=https://<domain>/api/thanh-toan/gateway/payos-cancel`
+  - `CORS_ORIGINS=https://<domain>`
+- [ ] **Cấu hình PayOS Webhook:** Vào `my.payos.vn` → Kênh thanh toán → cài đặt **Webhook URL** = `https://<domain>/api/thanh-toan/gateway/payos-webhook` và bấm kiểm tra xác nhận kết nối `200 OK`.
+
+### 3.3. Dữ liệu & Hạ tầng triển khai
+- [ ] **Import Database:** Import [database.sql](file:///c:/Users/LENOVO/Downloads/v2_auto/database.sql) vào MySQL/MariaDB Production (kiểm tra đủ 23+ bảng, triggers, constraints bằng `node backend/scripts/checkDatabaseIntegrity.js`).
+- [ ] **Dọn tài khoản mẫu:** Khóa/xóa `admin@gmail.com`, `nhanvien@gmail.com`, `khach@gmail.com`, `khach.test@gmail.com`, `admin.test@gmail.com`; tạo tài khoản Admin & Nhân viên thật bằng mật khẩu mạnh.
+- [ ] **Lưu trữ bền vững & Backup:** Gắn thư mục lưu trữ cố định (persistent volume) cho `public/uploads/bikes/` và `backend/uploads/docs/`; thiết lập lịch backup MySQL tự động hàng ngày (`mysqldump`).
+- [ ] **HTTPS / SSL:** Cài SSL (Let's Encrypt / Cloudflare SSL) ép chuyển hướng `HTTP -> HTTPS`.
+
+---
+
+## Giai đoạn 4 — Kiểm thử Sau Deploy (Post-Deploy Smoke & UAT Checklist)
+
+### 4.1. Kiểm tra Hạ tầng & API cơ bản
+- [ ] Truy cập `https://<domain>/api/health` trả `200 { success: true }`, kết nối DB ổn định.
+- [ ] Truy cập `https://<domain>/` và `https://<domain>/admin.html` tải đủ CSS/JS/ảnh, chứng chỉ HTTPS xanh, **0 lỗi** trong DevTools Console & Network.
+- [ ] Kiểm tra `PAYMENT_SANDBOX_MODE=false`: nút *"Mô phỏng PayOS OK (Sandbox)"* **không hiển thị** và gọi trực tiếp `POST /api/thanh-toan/gateway/sandbox-confirm` trả `403`.
+- [ ] Kiểm tra `GET /api/email/preview/...` không thể truy cập trái phép khi chưa đăng nhập.
+
+### 4.2. Kiểm thử Luồng Khách hàng (End-to-End trên Production)
+- [ ] **Đăng ký / Đăng nhập / Refresh / Đăng xuất:** Đăng ký tài khoản thật → kiểm tra nhận JWT + Refresh Token → Đăng xuất → xác nhận token cũ bị từ chối (`401`).
+- [ ] **Quên mật khẩu qua Gmail OTP:** Yêu cầu OTP tới Gmail thật → nhận được email OTP 6 số trong hộp thư → nhập sai thử kiểm tra đếm số lần → nhập đúng đặt lại mật khẩu → đăng nhập thành công bằng mật khẩu mới.
+- [ ] **Giá lăn bánh & Voucher:** Xem chi tiết xe → đổi tỉnh/TP kiểm tra thuế trước bạ/biển số/TNDS → áp dụng voucher ở giỏ hàng.
+- [ ] **Checkout + Email người nhận khác tài khoản đăng nhập:** Đặt đơn và nhập `Email nhận hóa đơn & biên lai` là một Gmail khác → xác nhận email đặt đơn gửi đúng địa chỉ đó.
+- [ ] **Thanh toán PayOS thật & Đối soát:** Mở modal PayOS → sinh link `pay.payos.vn` & QR BIDV thật → test quét chuyển khoản thật 1 giao dịch giá trị nhỏ (vd 2.000–5.000đ trên sản phẩm test) → xác nhận **PayOS Webhook** tự động chuyển `thanh_toan` sang `thanh_cong`, gửi biên lai về đúng `email_nhan`, và nút **🔄 Đối soát PayOS ngay** hoạt động không lỗi.
+- [ ] **Hồ sơ trả góp & Chứng từ PDF:** Đặt đơn trả góp → upload ảnh CCCD/thu nhập (kiểm tra file riêng tư trả `401` nếu mở trực tiếp không token) → xuất PDF hóa đơn/phiếu cọc không lỗi font tiếng Việt.
+
+### 4.3. Kiểm thử Luồng Quản trị & Phân quyền (Admin / Nhân viên)
+- [ ] **RBAC Nhân viên:** Đăng nhập tài khoản `nhan_vien` → xác nhận chỉ thao tác được kho/ảnh/tiến độ đơn/thẩm định/lái thử/CSKH của chi nhánh được gán; bị chặn `403` với cài đặt thương hiệu, phân quyền tài khoản, xuất Excel doanh thu.
+- [ ] **Upload ảnh thật:** Admin upload ảnh xe mới → hiển thị đúng trên trang chủ và tồn tại sau khi restart server (`pm2 restart`).
+- [ ] **Báo cáo Excel & Cronjob:** Xuất 3 file `.xlsx` (doanh thu, tồn kho, công nợ) mở bình thường trên Excel; kiểm tra log server sau 5–10 phút xác nhận cronjob hủy cọc quá hạn & đối soát PayOS chạy êm không rò rỉ bộ nhớ.
+- [ ] **Dọn dữ liệu test sau UAT:** Xóa sản phẩm/đơn test giá trị nhỏ, chạy lại `node backend/scripts/checkDatabaseIntegrity.js` xác nhận `PASS - KHONG PHAT HIEN BAN GHI MO COI`.

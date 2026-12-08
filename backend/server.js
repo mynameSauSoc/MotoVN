@@ -24,8 +24,24 @@ const app = express();
 const publicDir = path.resolve(__dirname, '..', 'public');
 
 app.disable('x-powered-by');
+app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 1));
 app.use(securityHeaders);
-app.use(cors());
+const allowedOrigins = String(process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+app.use(
+  cors(
+    allowedOrigins.length > 0
+      ? {
+          origin: (origin, cb) => {
+            if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+            return cb(new Error('Origin khong duoc phep boi CORS'));
+          }
+        }
+      : undefined
+  )
+);
 app.use(express.json({ limit: '1mb' }));
 
 // Static frontend assets
