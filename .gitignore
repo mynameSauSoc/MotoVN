@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+**/.env
+*.log
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Runtime generated mail previews & private uploads
+backend/mailoutput/
+backend/uploads/
+public/uploads/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db

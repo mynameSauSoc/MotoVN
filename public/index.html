@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoVN — Showroom Xe Máy Chính Hãng & Trả Góp Trực Tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- TOP NAVIGATION -->
+  <header class="glass-header sticky top-0 z-40 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Search -->
+      <div class="flex items-center gap-4 flex-1 min-w-0">
+        <a href="#top" id="brand-home-link" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center shadow-lg shadow-rose-900/30 group-hover:scale-105 transition">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 4l4 2 5 6 5-6 4-2v16h-3.5V9.5L12 16 6.5 9.5V20H3V4z"/>
+            </svg>
+          </div>
+          <span id="brand-logo-text" class="text-lg font-extrabold tracking-tight text-white">MotoVN</span>
+        </a>
+
+        <!-- Live Search with Autocomplete -->
+        <div class="relative flex-1 max-w-xs sm:max-w-sm">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input
+              id="header-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Tìm xe (Vision, SH, Klara...)"
+              class="w-full bg-white/10 hover:bg-white/15 focus:bg-white/15 text-sm text-white placeholder-slate-400 rounded-full pl-10 pr-4 py-2 border border-white/10 focus:border-white/30 focus:outline-none transition"
+            />
+          </div>
+          <div id="search-autocomplete" class="hidden absolute left-0 min-w-[300px] sm:min-w-[390px] mt-2 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50"></div>
+        </div>
+      </div>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <button type="button" data-nav-segment="Xe tay ga" class="hover:text-white transition">Xe tay ga</button>
+        <button type="button" data-nav-segment="Xe số" class="hover:text-white transition">Xe số</button>
+        <button type="button" data-nav-segment="Xe côn tay" class="hover:text-white transition">Xe côn tay</button>
+        <button type="button" data-nav-segment="Xe điện" class="hover:text-white transition">Xe điện</button>
+        <button type="button" id="nav-installment-btn" class="hover:text-white transition">Trả góp</button>
+        <button type="button" id="nav-stores-btn" class="hover:text-white transition">Cửa hàng</button>
+      </nav>
+
+      <!-- Right Action Icons -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button type="button" id="btn-open-compare" class="relative flex flex-col items-center px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition" title="So sánh xe">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M12 3v18M3 7l4 8H-1l4-8zm18 0l4 8h-8l4-8z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 15a3 3 0 0 1-3 0m18 0a3 3 0 0 1-3 0M5 7h14"/>
+          </svg>
+          <span class="hidden sm:inline text-[11px] font-medium mt-0.5">So sánh</span>
+          <span id="badge-compare" class="hidden absolute -top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button type="button" id="btn-open-wishlist" class="relative flex flex-col items-center px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition" title="Xe yêu thích">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="hidden sm:inline text-[11px] font-medium mt-0.5">Yêu thích</span>
+          <span id="badge-wishlist" class="hidden absolute -top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button type="button" id="btn-open-cart" class="relative flex flex-col items-center px-2 py-1 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white transition" title="Giỏ hàng & Đặt cọc">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="hidden sm:inline text-[11px] font-medium mt-0.5">Giỏ xe</span>
+          <span id="badge-cart" class="hidden absolute -top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Auth / User Menu -->
+        <div id="auth-area" class="relative">
+          <button type="button" id="btn-open-auth" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="hidden sm:inline">Đăng nhập</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SHOWROOM -->
+  <section id="top" class="hero-showroom text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-10 lg:py-16">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold tracking-wider uppercase text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+            <span id="hero-badge-text">BỘ SƯU TẬP XE CHÍNH HÃNG 2026</span>
+          </div>
+
+          <h1 id="hero-title-text" class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-white">
+            Lái chất riêng.<br/>Chốt xe trong vài phút.
+          </h1>
+
+          <p id="hero-subtitle-text" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            Giá niêm yết minh bạch • Đặt cọc online giữ số khung ngay • Trả trước chỉ từ 10% (Lãi suất 8%/năm)
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#catalog-section" class="bg-brand text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-rose-950/50 transition text-sm sm:text-base inline-flex items-center gap-2">
+              <span>Khám phá &amp; Đặt cọc ngay</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </a>
+            <button type="button" id="btn-hero-testdrive" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm sm:text-base">
+              Đặt lịch lái thử
+            </button>
+          </div>
+
+          <!-- Trust Indicators -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <div id="hero-min-price" class="text-lg sm:text-xl font-extrabold text-white tabular-nums">18.000.000 ₫</div>
+              <div class="text-xs text-slate-400 mt-0.5">Giá từ</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-amber-400 tabular-nums">10% - 50%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Trả trước linh hoạt</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-400">Số khung 100%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Kiểm định chính hãng</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Studio Showcase Carousel -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl p-4 sm:p-6 bg-white/[0.03] border border-white/10 backdrop-blur-sm">
+            <div class="aspect-[16/11] flex items-center justify-center relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-900/50 to-slate-950/90">
+              <img id="hero-slide-img" src="/assets/images/bikes/sh-160i.jpg" alt="Xe nổi bật" class="w-full h-full object-contain p-3 rounded-xl transition-opacity duration-300" />
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-slate-950/80 backdrop-blur-md border border-white/10 rounded-xl px-4 py-2.5">
+                <div>
+                  <div id="hero-slide-name" class="text-sm font-bold text-white">Honda SH 160i Thể thao 2026</div>
+                  <div id="hero-slide-price" class="text-xs font-semibold text-amber-400 tabular-nums">92.490.000 ₫</div>
+                </div>
+                <button type="button" id="hero-slide-detail-btn" class="text-xs font-semibold bg-white text-slate-900 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+                  Xem chi tiết
+                </button>
+              </div>
+            </div>
+            <div id="hero-dots" class="flex items-center justify-center gap-2 mt-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="#catalog-section" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white transition">
+          <span>Cuộn xuống xem danh mục xe</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOG SECTION -->
+  <main id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <!-- Promo Banner -->
+    <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl overflow-hidden relative">
+      <div class="space-y-2.5 max-w-xl z-10">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+          Ưu đãi đặt xe trực tuyến
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+          Mua xe máy chính hãng — Cọc nhanh, trả góp từ 10%
+        </h2>
+        <p class="text-slate-300 text-sm">
+          Giữ đúng số khung tại cửa hàng bạn chọn. Thủ tục đơn giản, nhận thông báo xác nhận tức thì qua Email.
+        </p>
+        <div class="pt-1 flex flex-wrap gap-3">
+          <button type="button" id="btn-filter-instock" class="bg-brand text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md transition">
+            Xem xe có sẵn
+          </button>
+          <button type="button" id="btn-open-account-quick" class="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-5 py-2.5 rounded-xl border border-white/15 transition">
+            Tra cứu đơn &amp; trả góp
+          </button>
+        </div>
+      </div>
+      <div class="w-full md:w-72 h-40 rounded-2xl overflow-hidden bg-white/5 border border-white/10 shrink-0">
+        <img src="/assets/images/bikes/air-blade-160.jpg" alt="Showroom Promo" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+    <!-- Filter Sidebar + Product Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- Sidebar Filter -->
+      <aside class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm lg:sticky lg:top-20 space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-slate-900">Bộ lọc tìm xe</h3>
+          <button type="button" id="btn-reset-filters" class="text-xs font-semibold text-brand hover:underline">
+            Xóa lọc
+          </button>
+        </div>
+
+        <!-- Hãng xe -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Hãng xe</div>
+          <div id="filter-brands" class="space-y-2 text-sm text-slate-700"></div>
+        </div>
+
+        <!-- Loại / Phân khúc -->
+        <div class="space-y-2.5 pt-4 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Loại xe</div>
+          <div id="filter-segments" class="space-y-2 text-sm text-slate-700">
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-slate-950">
+              <input type="checkbox" value="Xe tay ga" class="filter-segment rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              <span>Xe tay ga</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-slate-950">
+              <input type="checkbox" value="Xe số" class="filter-segment rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              <span>Xe số</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-slate-950">
+              <input type="checkbox" value="Xe côn tay" class="filter-segment rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              <span>Xe côn tay</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-slate-950">
+              <input type="checkbox" value="Xe điện" class="filter-segment rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+              <span>Xe điện</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Khoảng giá -->
+        <div class="space-y-2.5 pt-4 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Khoảng giá</div>
+          <div class="space-y-2 text-sm text-slate-700">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="price_range" value="" checked class="filter-price text-rose-600 focus:ring-rose-500" />
+              <span>Tất cả mức giá</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="price_range" value="0-25000000" class="filter-price text-rose-600 focus:ring-rose-500" />
+              <span>Dưới 25 triệu</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="price_range" value="25000000-40000000" class="filter-price text-rose-600 focus:ring-rose-500" />
+              <span>25 – 40 triệu</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="price_range" value="40000000-70000000" class="filter-price text-rose-600 focus:ring-rose-500" />
+              <span>40 – 70 triệu</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="radio" name="price_range" value="70000000-" class="filter-price text-rose-600 focus:ring-rose-500" />
+              <span>Trên 70 triệu</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tình trạng kho -->
+        <div class="pt-4 border-t border-slate-100">
+          <label class="flex items-center gap-2.5 cursor-pointer text-sm font-medium text-slate-800">
+            <input type="checkbox" id="filter-only-instock" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+            <span>Chỉ hiện xe đang sẵn kho</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Main Product Area -->
+      <div class="lg:col-span-9 space-y-5">
+        <!-- Toolbar -->
+        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="text-sm text-slate-600">
+            Hiển thị <strong id="catalog-count" class="text-slate-900">0</strong> mẫu xe
+            <span id="active-search-tag" class="hidden ml-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold"></span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <label for="catalog-sort" class="text-xs font-semibold text-slate-500">Sắp xếp:</label>
+            <select id="catalog-sort" class="text-sm font-medium border border-slate-200 rounded-xl px-3 py-1.5 bg-slate-50 focus:outline-none focus:border-slate-400">
+              <option value="default">Mặc định</option>
+              <option value="price_asc">Giá thấp đến cao</option>
+              <option value="price_desc">Giá cao đến thấp</option>
+              <option value="stock_desc">Sẵn hàng nhiều nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-300 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white font-extrabold">M</div>
+          <span id="footer-brand-name" class="text-lg font-extrabold text-white">MotoVN</span>
+        </div>
+        <p id="footer-slogan" class="text-sm text-slate-400 leading-relaxed">
+          Hệ thống phân phối xe máy chính hãng &amp; trả góp minh bạch lãi suất 8%/năm.
+        </p>
+      </div>
+      <div class="space-y-2 text-sm">
+        <div class="font-bold text-white uppercase text-xs tracking-wider mb-3">Liên hệ Showroom</div>
+        <div>Hotline: <strong id="footer-hotline" class="text-white">1900 6868</strong></div>
+        <div>Email: <strong id="footer-email" class="text-white">cskh@motovn.vn</strong></div>
+        <div>Trụ sở: <span id="footer-address" class="text-slate-400">Số 68 Phố Huế, Hai Bà Trưng, Hà Nội</span></div>
+      </div>
+      <div class="space-y-2 text-sm">
+        <div class="font-bold text-white uppercase text-xs tracking-wider mb-3">Tiện ích nhanh</div>
+        <div class="flex flex-col gap-1.5 items-start">
+          <button type="button" id="footer-btn-stores" class="hover:text-white transition">Danh sách cửa hàng</button>
+          <button type="button" id="footer-btn-testdrive" class="hover:text-white transition">Đặt lịch lái thử</button>
+          <a href="/admin.html" class="text-amber-400 hover:text-amber-300 font-semibold transition">Khu vực Quản trị (Admin) →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING SUPPORT CHAT BUTTON -->
+  <button type="button" id="btn-open-chat" class="fixed bottom-5 left-5 z-40 bg-slate-900 hover:bg-slate-800 text-white px-4 py-3 rounded-full shadow-2xl border border-white/10 flex items-center gap-2 text-sm font-semibold transition">
+    <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span class="hidden sm:inline">Tư vấn trực tuyến</span>
+  </button>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. VEHICLE DETAIL MODAL (Matches Image 3) -->
+  <div id="modal-detail" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
+          <div id="detail-breadcrumb" class="text-xs sm:text-sm text-slate-500 truncate">Trang chủ / Chi tiết xe</div>
+          <button type="button" data-close-modal="modal-detail" class="w-9 h-9 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        </div>
+        <div id="detail-body" class="p-5 sm:p-8 max-h-[82vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. AUTH MODAL (Matches Image 2 Left) -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-8 relative border border-slate-200">
+        <button type="button" data-close-modal="modal-auth" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">✕</button>
+
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto mb-2.5 shadow-lg">
+            <svg class="w-6 h-6 text-brand" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4l4 2 5 6 5-6 4-2v16h-3.5V9.5L12 16 6.5 9.5V20H3V4z"/></svg>
+          </div>
+          <h3 id="auth-brand-title" class="text-xl font-extrabold text-slate-900">MotoVN</h3>
+          <p class="text-xs text-slate-500 mt-1">Đăng nhập để đặt cọc, mua xe &amp; nhận thông báo Email</p>
+        </div>
+
+        <div id="auth-tabs-bar" class="grid grid-cols-2 bg-slate-100 p-1 rounded-full mb-5">
+          <button type="button" id="auth-tab-login" class="py-2 rounded-full text-sm font-bold bg-white text-slate-900 shadow-sm transition">Đăng nhập</button>
+          <button type="button" id="auth-tab-register" class="py-2 rounded-full text-sm font-semibold text-slate-600 transition">Đăng ký</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+            <input type="email" name="email" required placeholder="khach@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-slate-700">Mật khẩu</label>
+              <button type="button" id="btn-open-forgot" class="text-xs font-semibold text-rose-600 hover:underline">Quên mật khẩu?</button>
+            </div>
+            <div class="relative">
+              <input type="password" name="mat_khau" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm pr-10 focus:outline-none focus:border-slate-900" />
+              <button type="button" class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">Hiện</button>
+            </div>
+          </div>
+          <div id="login-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
+            Đăng nhập
+          </button>
+          <div class="pt-2 border-t border-slate-100">
+            <div class="text-[11px] text-slate-400 text-center mb-2">Điền nhanh tài khoản mẫu để trải nghiệm:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btn-demo-customer" class="text-xs py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">Khách hàng mẫu</button>
+              <button type="button" id="btn-demo-admin" class="text-xs py-1.5 px-2 rounded-lg bg-amber-50 hover:bg-amber-100 font-semibold text-amber-800 border border-amber-200">Tài khoản Admin</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Forgot Password Step 1: Request OTP -->
+        <form id="form-forgot-request" class="hidden space-y-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">
+            Nhập email tài khoản đã đăng ký. Hệ thống sẽ gửi mã xác thực <strong>OTP 6 chữ số</strong> qua Gmail (hiệu lực 10 phút).
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email tài khoản *</label>
+            <input type="email" name="email" required placeholder="khach@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+          </div>
+          <div id="forgot-req-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+          <button type="submit" id="btn-forgot-send" class="w-full bg-brand text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
+            Gửi mã OTP qua Email
+          </button>
+          <button type="button" id="btn-forgot-back-login" class="w-full text-xs font-semibold text-slate-600 hover:text-slate-900 py-2">
+            ← Quay lại đăng nhập
+          </button>
+        </form>
+
+        <!-- Forgot Password Step 2: Verify OTP & Reset Password -->
+        <form id="form-forgot-reset" class="hidden space-y-3.5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800">
+            Mã OTP đã được gửi tới <strong id="forgot-target-email"></strong>. Vui lòng kiểm tra hộp thư (kể cả Spam).
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mã OTP (6 chữ số) *</label>
+            <input type="text" name="otp" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm tracking-[0.35em] font-bold text-center focus:outline-none focus:border-slate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu mới * (≥8 ký tự)</label>
+            <div class="relative">
+              <input type="password" name="mat_khau_moi" required minlength="8" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm pr-10 focus:outline-none focus:border-slate-900" />
+              <button type="button" class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">Hiện</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Xác nhận mật khẩu mới *</label>
+            <div class="relative">
+              <input type="password" name="xac_nhan_mat_khau" required minlength="8" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm pr-10 focus:outline-none focus:border-slate-900" />
+              <button type="button" class="toggle-password absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">Hiện</button>
+            </div>
+          </div>
+          <div id="forgot-reset-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+          <button type="submit" id="btn-forgot-reset-submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
+            Đặt lại mật khẩu
+          </button>
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="btn-resend-otp" class="text-xs font-semibold text-rose-600 hover:underline disabled:text-slate-400 disabled:no-underline">Gửi lại mã OTP</button>
+            <button type="button" id="btn-forgot-back-login-2" class="text-xs font-semibold text-slate-600 hover:text-slate-900">← Quay lại đăng nhập</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Họ và tên *</label>
+            <input type="text" name="ho_ten" required placeholder="Nguyễn Văn A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
+            <input type="email" name="email" required placeholder="email@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Số điện thoại</label>
+              <input type="text" name="so_dien_thoai" placeholder="0901234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu * (≥8 ký tự)</label>
+              <input type="password" name="mat_khau" required minlength="8" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Địa chỉ</label>
+            <input type="text" name="dia_chi" placeholder="Hà Nội / TP.HCM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+          </div>
+          <div id="register-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+          <button type="submit" class="w-full bg-brand text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
+            Tạo tài khoản &amp; Đăng nhập ngay
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CART & CHECKOUT MODAL (Matches Image 2 Right) -->
+  <div id="modal-cart" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-slate-50 rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 bg-white border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Giỏ &amp; Đơn đặt cọc của tôi</h3>
+            <p class="text-xs text-slate-500">Hỗ trợ giữ giỏ hàng ngay cả khi chưa đăng nhập • Tự động đồng bộ khi đăng nhập</p>
+          </div>
+          <button type="button" data-close-modal="modal-cart" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        </div>
+        <div id="cart-modal-body" class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CHECKOUT SUCCESS & EMAIL RECEIPT MODAL -->
+  <div id="modal-receipt" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
+        <div id="receipt-body" class="p-6 sm:p-8 max-h-[85vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ACCOUNT HUB MODAL (Orders, Deposits, Installments, Test Drives, Notifications/Emails) -->
+  <div id="modal-account" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold">Trung tâm Tài khoản &amp; Đơn hàng</h3>
+            <p id="account-hub-subtitle" class="text-xs text-slate-400"></p>
+          </div>
+          <button type="button" data-close-modal="modal-account" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-slate-300 font-bold">✕</button>
+        </div>
+        <div class="border-b border-slate-200 bg-slate-50 px-6 flex items-center gap-2 overflow-x-auto">
+          <button type="button" data-acct-tab="orders" class="acct-tab px-4 py-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900 whitespace-nowrap">Đơn hàng &amp; Thanh toán</button>
+          <button type="button" data-acct-tab="deposits" class="acct-tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">Phiếu đặt cọc</button>
+          <button type="button" data-acct-tab="installments" class="acct-tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">Hợp đồng trả góp</button>
+          <button type="button" data-acct-tab="testdrives" class="acct-tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">Lịch lái thử</button>
+          <button type="button" data-acct-tab="emails" class="acct-tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">Thông báo &amp; Email</button>
+          <button type="button" data-acct-tab="profile" class="acct-tab px-4 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 whitespace-nowrap">Hồ sơ &amp; Mật khẩu</button>
+        </div>
+        <div id="account-hub-body" class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. COMPARE MODAL -->
+  <div id="modal-compare" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-slate-900">So sánh thông số kỹ thuật xe</h3>
+          <button type="button" data-close-modal="modal-compare" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        </div>
+        <div id="compare-body" class="p-6 max-h-[80vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. WISHLIST MODAL -->
+  <div id="modal-wishlist" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-slate-900">Danh sách xe yêu thích</h3>
+          <button type="button" data-close-modal="modal-wishlist" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        </div>
+        <div id="wishlist-body" class="p-6 max-h-[78vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. STORES MODAL -->
+  <div id="modal-stores" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-slate-900">Hệ thống Showroom chính hãng</h3>
+          <button type="button" data-close-modal="modal-stores" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        </div>
+        <div id="stores-body" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. TEST DRIVE BOOKING MODAL -->
+  <div id="modal-testdrive" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 relative border border-slate-200">
+        <button type="button" data-close-modal="modal-testdrive" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">✕</button>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1">Đặt lịch lái thử xe</h3>
+        <p class="text-xs text-slate-500 mb-5">Trải nghiệm thực tế trước khi quyết định đặt cọc</p>
+        <form id="form-testdrive" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Chọn mẫu xe *</label>
+            <select name="ma_xe" id="td-bike-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Ngày lái thử *</label>
+              <input type="date" name="ngay_lai_thu" id="td-date-input" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Giờ dự kiến *</label>
+              <input type="time" name="gio_lai_thu" value="09:30" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Địa điểm showroom</label>
+            <select name="dia_diem" id="td-store-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Ghi chú</label>
+            <textarea name="ghi_chu" rows="2" placeholder="Yêu cầu thêm nếu có..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm transition">
+            Xác nhận đặt lịch lái thử
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. SUPPORT CHAT MODAL -->
+  <div id="modal-chat" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+        <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold">Hỗ trợ khách hàng trực tuyến</h3>
+            <p class="text-[11px] text-slate-400">Tư vấn cọc xe, thủ tục trả góp &amp; kiểm tra số khung</p>
+          </div>
+          <button type="button" data-close-modal="modal-chat" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-slate-300">✕</button>
+        </div>
+        <div id="chat-body" class="p-5 space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. PAYOS / GATEWAY PAYMENT MODAL -->
+  <div id="modal-gateway" class="hidden fixed inset-0 z-50 modal-overlay overflow-y-auto p-4">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="modal-panel bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+        <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold">Cổng thanh toán PayOS &amp; VietQR</h3>
+            <p class="text-[11px] text-slate-400">Tự động đối soát trạng thái giao dịch</p>
+          </div>
+          <button type="button" id="btn-close-gateway" data-close-modal="modal-gateway" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-slate-300">✕</button>
+        </div>
+        <div id="gateway-modal-body" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>

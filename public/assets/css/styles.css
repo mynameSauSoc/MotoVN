@@ -1,0 +1,151 @@
+:root {
+  --brand-primary: #E11D48;
+  --brand-primary-hover: #BE123C;
+  --brand-primary-soft: rgba(225, 29, 72, 0.10);
+  --surface-dark: #090D16;
+  --surface-dark-2: #111827;
+  --surface-light: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --border-subtle: #E2E8F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--surface-light);
+  color: var(--ink-primary);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brand dynamic utilities */
+.bg-brand {
+  background-color: var(--brand-primary);
+}
+.bg-brand:hover {
+  background-color: var(--brand-primary-hover);
+}
+.text-brand {
+  color: var(--brand-primary);
+}
+.border-brand {
+  border-color: var(--brand-primary);
+}
+.bg-brand-soft {
+  background-color: var(--brand-primary-soft);
+}
+
+/* Luxury Hero Gradient & Spotlight */
+.hero-showroom {
+  background:
+    radial-gradient(ellipse 65% 75% at 74% 52%, rgba(225, 29, 72, 0.16) 0%, rgba(15, 23, 42, 0) 68%),
+    radial-gradient(ellipse 50% 60% at 18% 20%, rgba(217, 119, 6, 0.08) 0%, rgba(9, 13, 22, 0) 65%),
+    linear-gradient(135deg, #070A12 0%, #0D1322 52%, #131B2E 100%);
+}
+
+.hero-floor-glow {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* Glass Navbar */
+.glass-header {
+  background: rgba(9, 13, 22, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Vehicle Card Hover */
+.bike-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.bike-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.12);
+  border-color: #CBD5E1;
+}
+.bike-card img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bike-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Modal Backdrop & Fade */
+.modal-overlay {
+  background: rgba(9, 13, 22, 0.65);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.18s ease-out;
+}
+
+.modal-panel {
+  animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Option Pills */
+.pill-btn {
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #334155;
+  transition: all 0.16s ease;
+}
+.pill-btn:hover {
+  border-color: #94A3B8;
+}
+.pill-btn.active {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.pill-btn-brand.active {
+  background: var(--brand-primary);
+  color: #FFFFFF;
+  border-color: var(--brand-primary);
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+}
+
+/* Toast Notification */
+.toast-item {
+  animation: slideUp 0.22s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

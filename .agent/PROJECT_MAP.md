@@ -1,0 +1,172 @@
+# PROJECT_MAP (tu dong, 2026-12-03 16:52)
+Chi doc file nay truoc; sau do doc dung khoang dong can thiet. Sinh lai: `python .agent/skills/code-ops/scripts/project_map.py .`
+
+## Files (duong dan | so dong | ky hieu:dong)
+- `HANDOFF.md` | 74
+- `HUONG_DAN_CAI_DAT.md` | 141
+- `PROJECT_SKILL.md` | 39
+- `README.md` | 72
+- `database.sql` | 1967
+- `backend\package-lock.json` | 1372
+- `backend\package.json` | 26
+- `backend\server.js` | 126 | startServer:98
+- `backend\config\database.js` | 21
+- `backend\controllers\authController.js` | 184 | publicUser:7, signToken:20, hashToken:31, issueRefreshToken:35, register:47, login:78, me:108, adminCheck:112, refreshAccessToken:116, logout:154
+- `backend\controllers\cuaHangController.js` | 396 | validId:20, pickFields:23, validate:35, checkAdmin:71
+- `backend\controllers\datCocController.js` | 114
+- `backend\controllers\datCocWriteController.js` | 284 | bad:20, tenPercent:26, depositCents:34, handleError:41
+- `backend\controllers\donHangController.js` | 731 | validId:13
+- `backend\controllers\dongXeController.js` | 182
+- `backend\controllers\hangXeController.js` | 152
+- `backend\controllers\healthController.js` | 29 | getHealth:5
+- `backend\controllers\hopDongTraGopController.js` | 123 | isAdmin:4, getAll:6, getById:79
+- `backend\controllers\hopDongTraGopCreate.js` | 165 | create:6
+- `backend\controllers\hopDongTraGopSettle.js` | 184 | tatToan:10
+- `backend\controllers\hopDongTraGopSign.js` | 167 | kyHopDong:9
+- `backend\controllers\lichTraGopController.js` | 71 | getByContract:5
+- `backend\controllers\paymentGatewayController.js` | 306 | verifyPaymentOwnership:15, initGatewayPayment:31, getGatewayPaymentStatus:97, vnpayIpn:129, vnpayReturn:176, handleWebhook:204, sandboxConfirm:258
+- `backend\controllers\thanhToanController.js` | 1491 | getAll:13, getById:65, getSummary:92, sumMoney:128, create:264, updateStatus:460, createDownPayment:971, createDepositPayment:1121, checkoutCart:1188, recipientEmail:1218
+- `backend\controllers\thanhToanTraGopController.js` | 128 | create:6
+- `backend\controllers\xeCuTheController.js` | 386 | pickFields:15, validId:27, validate:31, checkReferences:75, taoMaNgauNhien5:175
+- `backend\controllers\xeMayController.js` | 407 | pickFields:24, validate:34, ganTonKhoThucTe:82
+- `backend\mailoutput\history.json` | 170
+- `backend\mailoutput\mail-1796287132482-5467.html` | 140
+- `backend\mailoutput\mail-1796287135788-3798.html` | 95
+- `backend\mailoutput\mail-1796287137843-5137.html` | 95
+- `backend\mailoutput\mail-1796287140160-2501.html` | 83
+- `backend\mailoutput\mail-1796288777507-7668.html` | 140
+- `backend\mailoutput\mail-1796288780664-6347.html` | 95
+- `backend\mailoutput\mail-1796288782723-9615.html` | 95
+- `backend\mailoutput\mail-1796288784894-6106.html` | 83
+- `backend\mailoutput\mail-1796290222118-2948.html` | 140
+- `backend\mailoutput\mail-1796290225357-4616.html` | 95
+- `backend\mailoutput\mail-1796290227398-5639.html` | 95
+- `backend\mailoutput\mail-1796290229517-5468.html` | 83
+- `backend\middlewares\authMiddleware.js` | 47 | requireAuth:4, requireRole:39
+- `backend\middlewares\securityMiddleware.js` | 99 | securityHeaders:3, createRateLimiter:12, idempotencyGuard:49
+- `backend\models\CaiDat.js` | 16
+- `backend\models\CongNoTraGop.js` | 19
+- `backend\models\CuaHang.js` | 20
+- `backend\models\DanhGiaXe.js` | 19
+- `backend\models\DatCoc.js` | 22
+- `backend\models\DonHang.js` | 30
+- `backend\models\DongXe.js` | 17
+- `backend\models\HangXe.js` | 17
+- `backend\models\HinhAnhXe.js` | 17
+- `backend\models\HoiThoai.js` | 17
+- `backend\models\HopDongTraGop.js` | 24
+- `backend\models\LichLaiThu.js` | 21
+- `backend\models\LichTraGop.js` | 71
+- `backend\models\RefreshToken.js` | 17
+- `backend\models\TaiKhoan.js` | 23
+- `backend\models\ThanhToan.js` | 108
+- `backend\models\ThongBao.js` | 18
+- `backend\models\TinNhan.js` | 22
+- `backend\models\TokenBlacklist.js` | 15
+- `backend\models\VaiTro.js` | 15
+- `backend\models\XeCuThe.js` | 21
+- `backend\models\XeMay.js` | 32
+- `backend\models\XeYeuThich.js` | 16
+- `backend\models\index.js` | 99
+- `backend\routes\authRoutes.js` | 19
+- `backend\routes\caiDatRoutes.js` | 80
+- `backend\routes\cuaHangRoutes.js` | 53
+- `backend\routes\datCocRoutes.js` | 45
+- `backend\routes\donHangRoutes.js` | 28
+- `backend\routes\dongXeRoutes.js` | 20
+- `backend\routes\emailRoutes.js` | 32
+- `backend\routes\hangXeRoutes.js` | 45
+- `backend\routes\healthRoutes.js` | 12
+- `backend\routes\hopDongTraGopRoutes.js` | 22
+- `backend\routes\lichTraGopRoutes.js` | 14
+- `backend\routes\quanLyMoRongRoutes.js` | 503 | fail:23, own:26, handler:31, where:302
+- `backend\routes\thanhToanRoutes.js` | 37
+- `backend\routes\tienIchXeRoutes.js` | 644 | todayVN:19, nowVN:32, own:54, fail:59, ok:65, requireId:68, validText:76, dbError:84, transitions:547
+- `backend\routes\xeCuTheRoutes.js` | 16
+- `backend\routes\xeMayRoutes.js` | 20
+- `backend\scripts\checkDatabaseIntegrity.js` | 124 | query:6, main:17
+- `backend\scripts\generateBackendReport.js` | 128 | add:17, files:22
+- `backend\scripts\migrateAndSeedV2.js` | 530 | exec:10, select:14, ensureSchemaFixes:18, seedSettings:139, seedAccountsAndStores:169, ensureBrand:198, ensureLine:211, seedCatalogAndInventory:224, main:515
+- `backend\scripts\verifyEndToEnd.js` | 206 | req:9, assert:25, main:29, q:184
+- `backend\services\emailService.js` | 303 | ensureMailDir:13, escapeHtml:19, formatVnd:28, getBrandConfig:33, buildEmailHtml:56, getTransporter:162, smtpUser:163, smtpPass:164, appendHistory:204, readHistory:219, sendOrderEmail:234
+- `backend\services\paymentGatewayService.js` | 172 | getGatewayConfig:6, baseUrl:8, formatVnpDate:39, pad:40, sortObject:52, buildVnpayPaymentUrl:61, verifyVnpaySignature:92, buildVietQrInfo:111, signWebhookPayload:130, verifyWebhookSignature:136, extractPaymentIdFromRef:157
+- `backend\services\paymentReconcileService.js` | 392 | reconcilePayment:21
+- `backend\services\traGopService.js` | 93 | toMoney:3, addMonthsUTC:11, tinhLichTraGop:29
+- `docs\report\report.md` | 266
+- `public\admin.html` | 136
+- `public\index.html` | 589
+- `public\assets\css\styles.css` | 151
+- `public\assets\js\admin.js` | 1747 | openAdminModal:52, closeAdminModal:58, isAdmin:62, applyRoleNavVisibility:64, checkAdminSession:71, showLoginGate:92, loadCoreLookups:97, switchSection:118, renderSection:133, renderDashboard:161, renderBrands:242, openBrandForm:295, renderLines:336, openLineForm:390, renderBikes:440, openBikeForm:519, numOrNull:598, openBikeImagesModal:625, renderUnits:684, openUnitForm:747, renderStores:825, openStoreForm:899, renderOrders:947, renderPayments:1133, renderAccounts:1267 (+7)
+- `public\assets\js\api.js` | 268 | getToken:5, getRefreshToken:9, getAuthUser:13, setAuth:22, clearAuth:28, tryRefreshSession:35, logoutSession:63, apiFetch:84, buildHeaders:85, formatVnd:136, formatDateTime:142, formatDate:155, escapeHtml:162, calcInstallmentPreview:172, showToast:208, renderStatusBadge:265
+- `public\assets\js\app.js` | 2126 | openModal:64, closeModal:72, applySettings:82, setText:90, syncSessionOnLoad:116, renderHeaderAuth:133, openAuthModal:204, switchAuthTab:212, handleAfterAuthSuccess:231, bootstrapData:247, loadWishlist:279, updateBadges:312, initHeroSlideshow:328, renderSlide:338, renderBrandFilters:366, applyFilters:388, renderCatalog:429, resetAllFilters:542, setupLiveSearch:560, renderAutocomplete:565, openBikeDetail:643, firstAvailableStore:652, renderBikeDetail:673, imgs:688, addConfigured:939 (+17)
+- `public\assets\js\cart.js` | 94 | getCartStorageKey:5, readRaw:12, writeRaw:22, getCart:26, saveCart:30, addToCart:34, updateCartItem:53, removeCartItem:59, clearCart:65, mergeGuestCartToUser:69, getItemDueNow:83, getCartTotals:90
+
+## Entry points
+- `backend\server.js`
+
+## API routes
+- `/admin` (backend\server.js)
+- `/api/info` (backend\server.js)
+- `*` (backend\server.js)
+- `/register` (backend\routes\authRoutes.js)
+- `/login` (backend\routes\authRoutes.js)
+- `/refresh` (backend\routes\authRoutes.js)
+- `/logout` (backend\routes\authRoutes.js)
+- `/me` (backend\routes\authRoutes.js)
+- `/admin-check` (backend\routes\authRoutes.js)
+- `/` (backend\routes\caiDatRoutes.js)
+- `/` (backend\routes\caiDatRoutes.js)
+- `/` (backend\routes\cuaHangRoutes.js)
+- `/:id` (backend\routes\cuaHangRoutes.js)
+- `/` (backend\routes\datCocRoutes.js)
+- `/:id` (backend\routes\datCocRoutes.js)
+- `/` (backend\routes\donHangRoutes.js)
+- `/` (backend\routes\donHangRoutes.js)
+- `/:id` (backend\routes\donHangRoutes.js)
+- `/` (backend\routes\dongXeRoutes.js)
+- `/:id` (backend\routes\dongXeRoutes.js)
+- `/` (backend\routes\dongXeRoutes.js)
+- `/:id` (backend\routes\dongXeRoutes.js)
+- `/:id` (backend\routes\dongXeRoutes.js)
+- `/preview/:filename` (backend\routes\emailRoutes.js)
+- `/lich-su` (backend\routes\emailRoutes.js)
+- `/` (backend\routes\hangXeRoutes.js)
+- `/:id` (backend\routes\hangXeRoutes.js)
+- `/` (backend\routes\healthRoutes.js)
+- `/` (backend\routes\hopDongTraGopRoutes.js)
+- `/` (backend\routes\hopDongTraGopRoutes.js)
+- `/:id` (backend\routes\hopDongTraGopRoutes.js)
+- `/hop-dong/:ma_hop_dong` (backend\routes\lichTraGopRoutes.js)
+- `/cua-hang` (backend\routes\quanLyMoRongRoutes.js)
+- `/gateway/vnpay-return` (backend\routes\thanhToanRoutes.js)
+- `/gateway/vnpay-ipn` (backend\routes\thanhToanRoutes.js)
+- `/gateway/webhook` (backend\routes\thanhToanRoutes.js)
+- `/` (backend\routes\thanhToanRoutes.js)
+- `/don-hang/:ma_don_hang/tong-hop` (backend\routes\thanhToanRoutes.js)
+- `/:id/khoi-tao-cong` (backend\routes\thanhToanRoutes.js)
+- `/:id/trang-thai-cong` (backend\routes\thanhToanRoutes.js)
+- `/gateway/sandbox-confirm` (backend\routes\thanhToanRoutes.js)
+- `/:id` (backend\routes\thanhToanRoutes.js)
+- `/chot-gio-hang` (backend\routes\thanhToanRoutes.js)
+- `/dat-coc` (backend\routes\thanhToanRoutes.js)
+- `/tra-gop` (backend\routes\thanhToanRoutes.js)
+- `/tra-truoc` (backend\routes\thanhToanRoutes.js)
+- `/` (backend\routes\thanhToanRoutes.js)
+- `/danh-gia` (backend\routes\tienIchXeRoutes.js)
+- `/danh-gia/cua-toi` (backend\routes\tienIchXeRoutes.js)
+- `/danh-gia/quan-ly` (backend\routes\tienIchXeRoutes.js)
+- `/danh-gia` (backend\routes\tienIchXeRoutes.js)
+- `/yeu-thich` (backend\routes\tienIchXeRoutes.js)
+- `/yeu-thich` (backend\routes\tienIchXeRoutes.js)
+- `/yeu-thich/:id` (backend\routes\tienIchXeRoutes.js)
+- `/hinh-anh/:ma_xe` (backend\routes\tienIchXeRoutes.js)
+- `/hinh-anh` (backend\routes\tienIchXeRoutes.js)
+- `/hinh-anh/:id` (backend\routes\tienIchXeRoutes.js)
+- `/lai-thu` (backend\routes\tienIchXeRoutes.js)
+- `/lai-thu` (backend\routes\tienIchXeRoutes.js)
+- `/lai-thu/:id` (backend\routes\tienIchXeRoutes.js)
+
+## Topic/duong dan giong MQTT
+- `Asia/Ho_Chi_Minh` (backend\routes\tienIchXeRoutes.js)
+- `application/json` (backend\scripts\verifyEndToEnd.js)
+- `application/json` (public\assets\js\api.js)
